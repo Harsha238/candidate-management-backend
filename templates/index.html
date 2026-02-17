@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Candidate Management System</title>
+
+    <!-- Connect CSS properly -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🌟 Candidate Management System</h1>
+
+    <!-- Add Candidate Form -->
+    <form method="POST" action="/add">
+
+        <input 
+            type="text" 
+            name="name" 
+            placeholder="👤 Enter Name" 
+            required
+        >
+
+        <input 
+            type="email" 
+            name="email" 
+            placeholder="📧 Enter Email" 
+            required
+        >
+
+        <input 
+            type="text" 
+            name="skill" 
+            placeholder="💻 Enter Skill" 
+            required
+        >
+
+        <br>
+
+        <button type="submit">
+            ➕ Add Candidate
+        </button>
+
+    </form>
+
+
+    <!-- Candidate List Table -->
+    <h2>📋 Candidate List</h2>
+
+    <table>
+
+        <tr>
+            <th>👤 Name</th>
+            <th>📧 Email</th>
+            <th>💻 Skill</th>
+            <th>⚙ Action</th>
+        </tr>
+
+        {% for c in candidates %}
+        <tr>
+
+            <td>{{ c[1] }}</td>
+            <td>{{ c[2] }}</td>
+            <td>{{ c[3] }}</td>
+
+            <td>
+                <a href="/delete/{{ c[0] }}" class="delete-btn">
+                    ❌ Delete
+                </a>
+            </td>
+
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>
